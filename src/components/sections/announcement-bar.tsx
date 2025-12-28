@@ -1,34 +1,57 @@
-"use client";
-
 import React from 'react';
 
 const AnnouncementBar = () => {
-  const announcementText = "The Year-End Reset | Flat 15% Off on all orders | Just add to cart! | Limited time only.";
+  const message = "The Year-End Reset | Flat 15% Off on all orders | Just add to cart! | Limited time only.";
   
-  // We repeat the text multiple times to ensure enough coverage for a seamless marquee effect
-  const repeatedText = Array(4).fill(announcementText).join(' \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 ');
+  // We repeat the message multiple times to ensure a smooth, continuous loop
+  const repeatCount = 10;
+  const messages = Array(repeatCount).fill(message);
 
   return (
     <div 
-      className="w-full overflow-hidden bg-[#4A382D] py-[10px] sm:py-[12px] relative z-[100]"
+      className="relative overflow-hidden whitespace-nowrap"
       style={{
-        backgroundColor: '#4A382D',
+        backgroundColor: '#4a392e', // Brand Desi Brown
+        paddingTop: '10px',
+        paddingBottom: '10px',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
       }}
     >
-      <div className="flex whitespace-nowrap">
-        {/* First marquee content block */}
-        <div className="animate-marquee inline-flex shrink-0 items-center">
-          <span className="text-white text-[13px] font-normal tracking-[0.05em] uppercase px-4 leading-normal">
-            {announcementText} &nbsp;&nbsp;|&nbsp;&nbsp; {announcementText} &nbsp;&nbsp;|&nbsp;&nbsp; {announcementText} &nbsp;&nbsp;|&nbsp;&nbsp; {announcementText}
+      <div 
+        className="flex animate-marquee hover:pause-animation"
+        style={{
+          width: 'max-content',
+        }}
+      >
+        {messages.map((text, index) => (
+          <span
+            key={index}
+            className="inline-block px-10 text-white font-body"
+            style={{
+              fontSize: '11px',
+              fontWeight: 500,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {text}
           </span>
-        </div>
-        
-        {/* Second marquee content block for seamless looping */}
-        <div className="animate-marquee inline-flex shrink-0 items-center">
-          <span className="text-white text-[13px] font-normal tracking-[0.05em] uppercase px-4 leading-normal">
-            {announcementText} &nbsp;&nbsp;|&nbsp;&nbsp; {announcementText} &nbsp;&nbsp;|&nbsp;&nbsp; {announcementText} &nbsp;&nbsp;|&nbsp;&nbsp; {announcementText}
+        ))}
+        {/* Duplicate set for seamless looping */}
+        {messages.map((text, index) => (
+          <span
+            key={`dup-${index}`}
+            className="inline-block px-10 text-white font-body"
+            style={{
+              fontSize: '11px',
+              fontWeight: 500,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {text}
           </span>
-        </div>
+        ))}
       </div>
 
       <style jsx global>{`
@@ -37,11 +60,14 @@ const AnnouncementBar = () => {
             transform: translateX(0);
           }
           100% {
-            transform: translateX(-100%);
+            transform: translateX(-50%);
           }
         }
         .animate-marquee {
-          animation: marquee 30s linear infinite;
+          animation: marquee 60s linear infinite;
+        }
+        .hover\\:pause-animation:hover {
+          animation-play-state: paused;
         }
       `}</style>
     </div>

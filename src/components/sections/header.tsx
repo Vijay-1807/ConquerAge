@@ -1,141 +1,156 @@
 "use client";
 
-import React from 'react';
-import Image from 'next/image';
-import { Search, User, ShoppingBag, ChevronDown } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import { Search, User, ShoppingBag, ChevronDown } from "lucide-react";
 
 /**
- * Header component for Desi Minimals.
- * Features a scrolling announcement bar and a transparent sticky navigation.
- * Designed according to pixel-perfect requirements from the provided design system and HTML.
+ * Assets from provided list:
+ * - Full_Black_Logo-1.png (for solid state)
+ * - Full_White_Logo-5.png (for transparent/hero state)
  */
+const ASSETS = {
+  blackLogo: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/Full_Black_Logo-1.png",
+  whiteLogo: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/Full_White_Logo-5.png",
+};
+
 const Header = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navItems = [
+    { label: "Everyday Winter", href: "/pages/everyday-winter" },
+    { label: "Topwear", href: "/collections/t-shirts", hasDropdown: true },
+    { label: "Bottomwear", href: "/collections/bottomwear", hasDropdown: true },
+    { label: "Accessories", href: "/collections/accessories", hasDropdown: true },
+    { label: "Exclusive Bundles", href: "/pages/exclusive-bundles-2" },
+  ];
+
   return (
-    <div className="w-full">
-      {/* --- Announcement Bar --- */}
-      <div className="bg-banner text-white h-[40px] flex items-center overflow-hidden border-b border-white/10">
-        <div className="marquee-container">
-          <div className="marquee-content flex gap-8 py-2">
-            {[...Array(10)].map((_, i) => (
-              <span key={i} className="text-ticker whitespace-nowrap px-4 font-body uppercase">
-                The Year-End Reset | Flat 15% Off on all orders | Just add to cart! | Limited time only.
-              </span>
-            ))}
-          </div>
+    <>
+      {/* Announcement Bar */}
+      <div className="bg-[#4A392E] text-white overflow-hidden py-[10px] whitespace-nowrap z-[101] relative border-b border-white/10">
+        <div className="animate-marquee flex gap-10 px-10 text-[11px] font-bold tracking-[0.1em] uppercase">
+          {[...Array(6)].map((_, i) => (
+            <span key={i}>
+              The Year-End Reset | Flat 15% Off on all orders | Just add to cart! | Limited time only.
+            </span>
+          ))}
         </div>
       </div>
 
-      {/* --- Main Navigation Header --- */}
-      {/* Note: Overlay behavior is achieved by relative/absolute positioning in the parent hero container.
-          Here we define the header content structure. */}
-      <header className="absolute top-[40px] left-0 right-0 z-50 transition-all duration-300">
-        <div className="container mx-auto px-5 lg:px-10">
-          <div className="flex items-center justify-between h-[80px]">
-            
-            {/* Logo Section */}
-            <div className="flex-shrink-0">
-              <a href="/" className="block">
-                {/* White Logo for Transparent Overlay */}
-                <Image
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/Full_White_Logo-5.png"
-                  alt="Desi Minimals"
-                  width={140}
-                  height={88}
-                  className="w-[100px] md:w-[140px] h-auto object-contain"
-                  priority
-                />
-              </a>
-            </div>
+      {/* Main Header */}
+      <header
+        className={`fixed top-[40px] left-0 w-full h-[80px] z-[100] transition-all duration-300 transform-gpu ${
+          isScrolled
+            ? "bg-white translate-y-[-40px] shadow-sm text-[#111111]"
+            : "bg-transparent text-white"
+        }`}
+      >
+        <div className="container h-full flex items-center justify-between px-5 md:px-[40px] max-w-[1400px]">
+          {/* Logo Section */}
+          <div className="flex-1 flex items-center">
+            <a href="/" className="relative block w-[120px] md:w-[140px] h-[40px]">
+              <Image
+                src={isScrolled ? ASSETS.blackLogo : ASSETS.whiteLogo}
+                alt="Desi Minimals"
+                fill
+                className="object-contain transition-opacity duration-300"
+                priority
+              />
+            </a>
+          </div>
 
-            {/* Navigation Menu - Desktop */}
-            <nav className="hidden lg:flex items-center space-x-8">
-              <a 
-                href="/pages/everyday-winter" 
-                className="text-white text-[15px] font-medium tracking-wide hover:opacity-80 transition-opacity"
-              >
-                Everyday Winter
-              </a>
-              
-              <div className="group relative">
-                <button className="flex items-center text-white text-[15px] font-medium tracking-wide gap-1 hover:opacity-80 transition-opacity">
-                  Topwear <ChevronDown size={14} className="mt-0.5" />
-                </button>
-                {/* Simplified Dropdown Logic for UI display */}
-                <div className="absolute top-full left-0 mt-2 w-48 bg-white shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-3 rounded-sm">
-                  <a href="/collections/relaxed-fit-t-shirts" className="block px-6 py-2 text-[14px] text-neutral-dark hover:bg-neutral-100">Relaxed Fit T-shirts</a>
-                  <a href="/collections/cropped-solids" className="block px-6 py-2 text-[14px] text-neutral-dark hover:bg-neutral-100">Box Fit T-shirts</a>
-                  <a href="/collections/sweatshirts" className="block px-6 py-2 text-[14px] text-neutral-dark hover:bg-neutral-100">Hoodies/Sweatshirts</a>
-                </div>
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center justify-center gap-[30px] flex-[2]">
+            {navItems.map((item) => (
+              <div key={item.label} className="relative group py-2">
+                <a
+                  href={item.href}
+                  className="text-[13px] font-medium tracking-wide flex items-center gap-1 hover:opacity-70 transition-opacity"
+                >
+                  {item.label}
+                  {item.hasDropdown && (
+                    <ChevronDown className="w-3 h-3 translate-y-[1px]" strokeWidth={2.5} />
+                  )}
+                </a>
+                {/* Simplified dropdown placeholder for UI clone accuracy */}
+                {item.hasDropdown && (
+                  <div className="absolute top-full left-0 pt-4 hidden group-hover:block">
+                    <div className="bg-white text-[#111111] shadow-xl p-6 min-w-[220px] border border-gray-100 flex flex-col gap-3">
+                      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-1">Explore</div>
+                      <a href="#" className="text-[14px] hover:translate-x-1 transition-transform">New Arrivals</a>
+                      <a href="#" className="text-[14px] hover:translate-x-1 transition-transform">Best Sellers</a>
+                      <a href="#" className="text-[14px] hover:translate-x-1 transition-transform">View All</a>
+                    </div>
+                  </div>
+                )}
               </div>
+            ))}
+          </nav>
 
-              <div className="group relative">
-                <button className="flex items-center text-white text-[15px] font-medium tracking-wide gap-1 hover:opacity-80 transition-opacity">
-                  Bottomwear <ChevronDown size={14} className="mt-0.5" />
-                </button>
+          {/* Right Icons */}
+          <div className="flex-1 flex items-center justify-end gap-5 md:gap-7">
+            <a
+              href="/account"
+              className="hover:opacity-70 transition-opacity hidden md:block"
+              aria-label="Account"
+            >
+              <User className="w-[22px] h-[22px]" strokeWidth={1.5} />
+            </a>
+            <button
+              className="hover:opacity-70 transition-opacity"
+              aria-label="Search"
+            >
+              <Search className="w-[22px] h-[22px]" strokeWidth={1.5} />
+            </button>
+            <a
+              href="/cart"
+              className="hover:opacity-70 transition-opacity flex items-center gap-1"
+              aria-label="Cart"
+            >
+              <div className="relative">
+                <ShoppingBag className="w-[22px] h-[22px]" strokeWidth={1.5} />
+                <span className="absolute -top-1 -right-2 bg-[#4A392E] text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full border border-white/20">
+                  0
+                </span>
               </div>
-
-              <div className="group relative">
-                <button className="flex items-center text-white text-[15px] font-medium tracking-wide gap-1 hover:opacity-80 transition-opacity">
-                  Accessories <ChevronDown size={14} className="mt-0.5" />
-                </button>
-              </div>
-
-              <a 
-                href="/pages/exclusive-bundles" 
-                className="text-white text-[15px] font-medium tracking-wide hover:opacity-80 transition-opacity"
-              >
-                Exclusive Bundles
-              </a>
-            </nav>
-
-            {/* Utility Icons */}
-            <div className="flex items-center space-x-5 md:space-x-6 text-white">
-              <a href="/account" className="hover:opacity-75 transition-opacity">
-                <User size={20} strokeWidth={1.5} />
-              </a>
-              <button className="hover:opacity-75 transition-opacity">
-                <Search size={20} strokeWidth={1.5} />
-              </button>
-              <a href="/cart" className="relative hover:opacity-75 transition-opacity">
-                <ShoppingBag size={20} strokeWidth={1.5} />
-                {/* Optional Cart Count Badge if desired */}
-              </a>
-              
-              {/* Mobile Menu Icon (Hidden on Desktop) */}
-              <button className="lg:hidden">
-                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-              </button>
-            </div>
-
+            </a>
           </div>
         </div>
       </header>
 
+      {/* Mobile Sticky Menu Button (Pill Style) */}
+      <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 overflow-hidden ${isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}>
+        <button className="bg-[#4A392E] text-white px-8 py-3.5 rounded-full flex items-center gap-2.5 shadow-2xl hover:scale-105 active:scale-95 transition-all">
+          <div className="flex flex-col gap-1 w-4">
+            <div className="h-[2px] w-full bg-white"></div>
+            <div className="h-[2px] w-2/3 bg-white"></div>
+          </div>
+          <span className="text-[12px] font-bold uppercase tracking-[0.15em]">Menu</span>
+        </button>
+      </div>
+
       <style jsx global>{`
-        .marquee-container {
-          display: flex;
-          overflow: hidden;
-          white-space: nowrap;
-          width: 100%;
-        }
-
-        .marquee-content {
-          display: flex;
-          animation: marquee 40s linear infinite;
-        }
-
         @keyframes marquee {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
-
-        .text-ticker {
-          font-size: 13px;
-          font-weight: 400;
-          letter-spacing: 0.05em;
+        .animate-marquee {
+          animation: marquee 25s linear infinite;
+        }
+        .animate-marquee:hover {
+          animation-play-state: paused;
         }
       `}</style>
-    </div>
+    </>
   );
 };
 
