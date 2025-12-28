@@ -21,6 +21,12 @@ interface Product {
 
 const products: Product[] = [
   {
+    id: 'half-zip-polo-brown',
+    name: 'Heavy Relaxed Half Zip Polo — Brown',
+    price: '₹ 1,490.00',
+    imageUrl: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2632-26.jpg',
+  },
+  {
     id: '1',
     name: 'Live-In Hoodie — Black',
     price: '₹ 2,590.00',
@@ -31,12 +37,6 @@ const products: Product[] = [
     name: 'Live-In Hoodie — Dark Brown',
     price: '₹ 2,590.00',
     imageUrl: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2385_0e5f3527-aee2-4cc8-8f05-2c61666b0f20-11.jpg',
-  },
-  {
-    id: '3',
-    name: 'Live-In Hoodie — Light Grey',
-    price: '₹ 2,590.00',
-    imageUrl: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2405_257caa55-6dc3-49ba-bcb1-8ed055af2ee8-12.jpg',
   },
 ];
 
