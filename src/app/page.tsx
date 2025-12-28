@@ -1,16 +1,18 @@
+"use client";
+
 import AnnouncementBar from "@/components/sections/announcement-bar";
 import Header from "@/components/sections/header";
 import Hero from "@/components/sections/hero";
 import WinterEssentialsCarousel from "@/components/sections/winter-essentials-carousel";
-import EverydayWinterCallout from "@/components/sections/everyday-winter-callout";
+import EverydayWinterBanner from "@/components/sections/everyday-winter-banner";
 import BrandPhilosophy from "@/components/sections/brand-philosophy";
-import ExploreEssentials from "@/components/sections/explore-essentials";
-import ProductGridLowers from "@/components/sections/product-grid-lowers";
-import WorkdayEssentialsCarousel from "@/components/sections/workday-essentials-carousel";
+import LifestyleGrid from "@/components/sections/lifestyle-grid";
+import ExploreEssentialsGrid from "@/components/sections/explore-essentials-grid";
+import LowersCollection from "@/components/sections/lowers-collection";
 import TrustBadges from "@/components/sections/trust-badges";
 import ContactForm from "@/components/sections/contact-form";
-import FooterBrand from "@/components/sections/footer-brand";
-import FooterMain from "@/components/sections/footer-main";
+import BrandFooterBanner from "@/components/sections/brand-footer-banner";
+import Footer from "@/components/sections/footer";
 
 export default function Home() {
   return (
@@ -19,15 +21,15 @@ export default function Home() {
       <Header />
       <Hero />
       <WinterEssentialsCarousel />
-      <EverydayWinterCallout />
+      <EverydayWinterBanner />
       <BrandPhilosophy />
-      <ExploreEssentials />
-      <ProductGridLowers />
-      <WorkdayEssentialsCarousel />
+      <LifestyleGrid />
+      <ExploreEssentialsGrid />
+      <LowersCollection />
       <TrustBadges />
       <ContactForm />
-      <FooterBrand />
-      <FooterMain />
+      <BrandFooterBanner />
+      <Footer />
     </main>
   );
 }
