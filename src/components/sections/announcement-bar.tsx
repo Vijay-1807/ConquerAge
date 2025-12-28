@@ -11,16 +11,10 @@ const AnnouncementBar = () => {
   return (
     <div 
       className="relative w-full overflow-hidden bg-[#4a392f] py-[10px] sm:py-[12px] z-[100]"
-      style={{
-        backgroundColor: '#4a392f',
-      }}
     >
       <div className="flex whitespace-nowrap">
         <div 
-          className="flex animate-marquee shrink-0 items-center"
-          style={{
-            animation: 'marquee 40s linear infinite',
-          }}
+          className="flex shrink-0 items-center animate-marquee"
         >
           {items.map((text, index) => (
             <span
@@ -36,11 +30,8 @@ const AnnouncementBar = () => {
           ))}
         </div>
         <div 
-          className="flex animate-marquee shrink-0 items-center"
+          className="flex shrink-0 items-center animate-marquee"
           aria-hidden="true"
-          style={{
-            animation: 'marquee 40s linear infinite',
-          }}
         >
           {items.map((text, index) => (
             <span
@@ -56,20 +47,6 @@ const AnnouncementBar = () => {
           ))}
         </div>
       </div>
-
-      <style jsx global>{`
-        @keyframes marquee {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-100%);
-          }
-        }
-        .animate-marquee {
-          will-change: transform;
-        }
-      `}</style>
     </div>
   );
 };
