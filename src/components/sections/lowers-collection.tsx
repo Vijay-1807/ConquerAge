@@ -67,15 +67,15 @@ const LowersCollection = () => {
   return (
     <section className="bg-white py-[80px]">
       <div className="container px-[20px] mx-auto max-w-[1440px]">
-        {/* Section Header */}
-        <div className="text-center mb-[60px]" data-aos="fade-up">
-          <h2 className="text-[32px] font-semibold tracking-[0.02em] leading-[1.2] text-[#e8e8e8] uppercase mb-[8px]">
-            Explore Lowers
-          </h2>
-          <p className="text-[14px] text-[#cccccc] font-medium tracking-[0.05em] uppercase">
-            Designed for your lifestyle.
-          </p>
-        </div>
+          {/* Section Header */}
+          <div className="text-center mb-[40px] md:mb-[60px]" data-aos="fade-up">
+            <h2 className="text-[24px] md:text-[32px] font-semibold tracking-[0.02em] leading-[1.2] text-black uppercase mb-[8px]">
+              Explore Lowers
+            </h2>
+            <p className="text-[14px] text-[#666666] font-medium tracking-[0.05em] uppercase">
+              Designed for your lifestyle.
+            </p>
+          </div>
 
         {/* Product Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-[20px] gap-y-[40px]">
