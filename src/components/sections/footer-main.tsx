@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { Mail, Instagram, Facebook, Twitter, Linkedin, Youtube, X } from 'lucide-react';
 
