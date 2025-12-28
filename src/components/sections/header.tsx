@@ -47,10 +47,10 @@ const Header = () => {
   return (
     <div className="fixed top-0 left-0 w-full z-50">
       {/* Announcement Bar */}
-      <div className="marquee-container h-[35px] flex items-center bg-[#4a392f] text-white">
-        <div className="marquee-content">
-          {[...Array(6)].map((_, i) => (
-            <span key={i} className="text-[11px] font-[500] uppercase tracking-[0.1em] whitespace-nowrap">
+      <div className="h-[35px] flex items-center bg-[#4a392f] text-white overflow-hidden">
+        <div className="flex animate-marquee whitespace-nowrap">
+          {[...Array(12)].map((_, i) => (
+            <span key={i} className="text-[11px] font-[500] uppercase tracking-[0.1em] px-10">
               The Year-End Reset | Flat 15% Off on all orders | Just add to cart! | Limited time only.
             </span>
           ))}
@@ -142,7 +142,7 @@ const Header = () => {
                 0
               </span>
             </button>
-            {/* Mobile Menu Icon (Handled by the floating menu usually, but adding for header completeness) */}
+            {/* Mobile Menu Icon */}
             <button className="lg:hidden">
                <div className={cn("w-6 h-[2px] mb-1.5 transition-colors", isScrolled ? "bg-black" : "bg-white")}></div>
                <div className={cn("w-6 h-[2px] transition-colors", isScrolled ? "bg-black" : "bg-white")}></div>
@@ -150,22 +150,6 @@ const Header = () => {
           </div>
         </div>
       </header>
-      
-      <style jsx global>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .marquee-content {
-          display: flex;
-          animation: marquee 30s linear infinite;
-          gap: 60px;
-          padding-right: 60px;
-        }
-        .marquee-container:hover .marquee-content {
-          animation-play-state: paused;
-        }
-      `}</style>
     </div>
   );
 };
