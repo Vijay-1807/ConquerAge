@@ -1,82 +1,87 @@
 import React from 'react';
 import Image from 'next/image';
 
+interface Product {
+  id: number;
+  name: string;
+  price: string;
+  originalPrice?: string;
+  image: string;
+  tag?: string;
+}
+
+const products: Product[] = [
+  {
+    id: 1,
+    name: 'Lightweight Lounge Pants — Black',
+    price: '₹ 1,490.00',
+    image: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2514-15.jpg',
+  },
+  {
+    id: 2,
+    name: 'Lightweight Lounge Pants — Dark Brown',
+    price: '₹ 1,490.00',
+    image: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2534_c190e76a-fc88-4a8a-b83c-066bb695db43-16.jpg',
+  },
+  {
+    id: 3,
+    name: 'Classic Relaxed Chinos — Muted Green',
+    price: '₹ 2,100.00',
+    image: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2514-15.jpg',
+  },
+  {
+    id: 4,
+    name: 'Classic Relaxed Chinos — Black',
+    price: '₹ 2,100.00',
+    tag: 'Sale',
+    image: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2534_c190e76a-fc88-4a8a-b83c-066bb695db43-16.jpg',
+  },
+  {
+    id: 5,
+    name: 'Lightweight Lounge Pants — Navy Blue',
+    price: '₹ 1,490.00',
+    image: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2514-15.jpg',
+  },
+  {
+    id: 6,
+    name: 'Classic Relaxed Chinos — Navy Blue',
+    price: '₹ 2,100.00',
+    image: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2534_c190e76a-fc88-4a8a-b83c-066bb695db43-16.jpg',
+  },
+  {
+    id: 7,
+    name: 'Lightweight Lounge Pants — Dark Grey',
+    price: '₹ 1,490.00',
+    image: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2514-15.jpg',
+  },
+  {
+    id: 8,
+    name: 'Classic Relaxed Chinos — Brick Brown',
+    price: '₹ 1,790.00',
+    originalPrice: '₹ 2,100.00',
+    image: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2534_c190e76a-fc88-4a8a-b83c-066bb695db43-16.jpg',
+  },
+];
+
 const LowersCollection = () => {
-  // Product data derived from the screenshots and content provided
-  const lowers = [
-    {
-      id: 1,
-      name: "Lightweight Lounge Pants — Black",
-      price: "₹ 1,490.00",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2514-15.jpg",
-    },
-    {
-      id: 2,
-      name: "Lightweight Lounge Pants — Dark Brown",
-      price: "₹ 1,490.00",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2534_c190e76a-fc88-4a8a-b83c-066bb695db43-16.jpg",
-    },
-    {
-      id: 3,
-      name: "Classic Relaxed Chinos — Muted Green",
-      price: "₹ 2,100.00",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2374_443a75a9-3d43-4abf-bc5a-5aaa0087a194-17.jpg",
-    },
-    {
-      id: 4,
-      name: "Classic Relaxed Chinos — Black",
-      price: "₹ 2,100.00",
-      sale: true,
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2377-18.jpg",
-    },
-  ];
-
-  const secondaryLowers = [
-    {
-      id: 5,
-      name: "Lightweight Lounge Pants — Navy Blue",
-      price: "₹ 1,490.00",
-      image: lowers[0].image, // Reusing existing assets for layout consistency
-    },
-    {
-      id: 6,
-      name: "Classic Relaxed Chinos — Navy Blue",
-      price: "₹ 2,100.00",
-      image: lowers[2].image,
-    },
-    {
-      id: 7,
-      name: "Lightweight Lounge Pants — Dark Grey",
-      price: "₹ 1,490.00",
-      image: lowers[1].image,
-    },
-    {
-      id: 8,
-      name: "Classic Relaxed Chinos — Brick Brown",
-      originalPrice: "₹ 2,100.00",
-      price: "₹ 1,790.00",
-      image: lowers[3].image,
-    },
-  ];
-
   return (
-    <section className="bg-white py-[100px] border-t border-[#eeeeee]">
-      <div className="container px-5 mx-auto max-w-[1400px]">
-        {/* Header Section */}
-        <div className="text-center mb-[60px]">
-          <h2 className="text-[48px] font-semibold tracking-[-0.02em] leading-[1.1] uppercase mb-4 font-condensed">
+    <section className="bg-white py-[80px]">
+      <div className="container px-[20px] mx-auto max-w-[1440px]">
+        {/* Section Header */}
+        <div className="text-center mb-[60px]" data-aos="fade-up">
+          <h2 className="text-[32px] font-semibold tracking-[0.02em] leading-[1.2] text-[#e8e8e8] uppercase mb-[8px]">
             Explore Lowers
           </h2>
-          <p className="text-[#666666] text-[16px] leading-[1.6]">
+          <p className="text-[14px] text-[#cccccc] font-medium tracking-[0.05em] uppercase">
             Designed for your lifestyle.
           </p>
         </div>
 
-        {/* Product Grid - Row 1 */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-[20px] gap-y-[40px] mb-[40px]">
-          {lowers.map((product) => (
-            <div key={product.id} className="group cursor-pointer">
-              <div className="relative aspect-[3/4] mb-4 overflow-hidden bg-[#f7f7f7]">
+        {/* Product Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-[20px] gap-y-[40px]">
+          {products.map((product) => (
+            <div key={product.id} className="group cursor-pointer" data-aos="fade-up">
+              <div className="relative aspect-[3/4] overflow-hidden mb-[16px]">
                 <Image
                   src={product.image}
                   alt={product.name}
@@ -84,61 +89,36 @@ const LowersCollection = () => {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
-                {product.sale && (
-                  <span className="absolute top-4 right-4 bg-[#FFB38E] text-[#111111] text-[10px] font-bold px-3 py-1 uppercase tracking-wider">
-                    Sale
+                {product.tag && (
+                  <span className="absolute top-[12px] right-[12px] bg-[#f79476] text-white text-[10px] font-bold px-[8px] py-[2px] uppercase tracking-wider">
+                    {product.tag}
                   </span>
                 )}
               </div>
-              <div className="text-center md:text-left">
-                <h3 className="text-[14px] font-semibold uppercase tracking-[0.05em] leading-[1.4] mb-1">
+              <div className="text-center">
+                <h3 className="text-[11px] font-medium tracking-[0.05em] text-[#000000] uppercase mb-[4px] leading-tight px-2">
                   {product.name}
                 </h3>
-                <p className="text-[14px] text-[#111111]">
-                  {product.price}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Product Grid - Row 2 */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-[20px] gap-y-[40px] mb-[60px]">
-          {secondaryLowers.map((product) => (
-            <div key={product.id} className="group cursor-pointer">
-              <div className="relative aspect-[3/4] mb-4 overflow-hidden bg-[#f7f7f7]">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
-              <div className="text-center md:text-left">
-                <h3 className="text-[14px] font-semibold uppercase tracking-[0.05em] leading-[1.4] mb-1">
-                  {product.name}
-                </h3>
-                <div className="flex items-center justify-center md:justify-start gap-2">
-                  {product.originalPrice && (
-                    <span className="text-[14px] text-[#666666] line-through">
-                      {product.originalPrice}
-                    </span>
-                  )}
-                  <span className="text-[14px] text-[#111111]">
+                <div className="flex items-center justify-center gap-2">
+                  <p className="text-[13px] text-[#666666]">
                     {product.price}
-                  </span>
+                  </p>
+                  {product.originalPrice && (
+                    <p className="text-[13px] text-[#666666] line-through opacity-50">
+                      {product.originalPrice}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Action Button */}
-        <div className="flex justify-center mt-12">
+        {/* Call to Action */}
+        <div className="flex justify-center mt-[60px]" data-aos="fade-up">
           <a
             href="/collections/bottomwear"
-            className="btn-pill bg-[#4a392e] text-white hover:bg-[#5a4a3f] min-w-[180px]"
+            className="inline-flex items-center justify-center bg-[#4a392f] text-white text-[11px] font-semibold tracking-[0.2em] uppercase px-[48px] py-[16px] rounded-full hover:bg-[#342821] transition-colors duration-400"
           >
             View All
           </a>

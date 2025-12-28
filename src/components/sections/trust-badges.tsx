@@ -1,103 +1,62 @@
 import React from 'react';
-import { Tag, Truck, Box } from 'lucide-react';
+import { Tag, Truck, RotateCcw } from 'lucide-react';
 
-const TrustBadges = () => {
-  const badges = [
+/**
+ * TrustBadges Section
+ * 
+ * A three-column feature section with orange icons and descriptive subtext.
+ * Replicates the "Value Props" section from Desi Minimals.
+ */
+const TrustBadges: React.FC = () => {
+  const trustItems = [
     {
-      title: "GET 10% OFF",
-      description: "Avail 10% Off on your first purchase. Code - ",
-      code: "GIVEME10",
-      icon: (
-        <svg
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-[45px] h-[45px] text-[#F48F5E]"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M20.5 11.5L44.5 35.5L34.5 45.5L10.5 21.5V11.5H20.5Z" />
-          <path d="M15.5 16.5H15.51" strokeWidth="3" />
-          <path d="M44.5 35.5L53.5 26.5L34.5 7.5L25.5 16.5" />
-        </svg>
-      ),
+      icon: <Tag className="w-8 h-8 md:w-10 md:h-10 text-[#FF8A65]" strokeWidth={1.5} />,
+      title: 'Get 10% Off',
+      description: 'Avail 10% Off on your first purchase. Code - GIVEME10',
     },
     {
-      title: "FREE SHIPPING",
-      description: "Free shipping on all orders. We ship within 48 hours.",
-      icon: (
-        <svg
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-[45px] h-[45px] text-[#F48F5E]"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect x="10" y="24" width="34" height="20" />
-          <path d="M44 28H54L58 36V44H44V28Z" />
-          <circle cx="20" cy="48" r="4" />
-          <circle cx="50" cy="48" r="4" />
-          <path d="M4 30H8M2 36H10M6 42H8" />
-        </svg>
-      ),
+      icon: <Truck className="w-8 h-8 md:w-10 md:h-10 text-[#FF8A65]" strokeWidth={1.5} />,
+      title: 'Free Shipping',
+      description: 'Free shipping on all orders. We ship within 48 hours.',
     },
     {
-      title: "EASY EXCHANGES & RETURNS*",
-      description: "Not satisfied with the product? Return within 14 days of delivery. ",
-      linkText: "(Read More)",
-      icon: (
-        <svg
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-[45px] h-[45px] text-[#F48F5E]"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M32 10L10 20L32 30L54 20L32 10Z" />
-          <path d="M10 20V44L32 54L54 44V20" />
-          <path d="M32 30V54" />
-          <path d="M54 20L32 30L10 20" />
-        </svg>
-      ),
-    },
+      icon: <RotateCcw className="w-8 h-8 md:w-10 md:h-10 text-[#FF8A65]" strokeWidth={1.5} />,
+      title: 'Easy Exchanges & Returns*',
+      description: 'Not satisfied with the product? Return within 14 days of delivery. (Read More)',
+    }
   ];
 
   return (
-    <section className="bg-white py-[80px] px-5 sm:px-10">
-      <div className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
-          {badges.map((badge, index) => (
-            <div key={index} className="flex flex-col items-center text-center">
-              <div className="mb-4 flex items-center justify-center min-h-[50px]">
-                {badge.icon}
+    <section className="bg-white py-16 md:py-20 lg:py-24 border-b border-[#e8e8e8]">
+      <div className="container px-5 mx-auto max-w-[1440px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 lg:gap-16 items-start">
+          {trustItems.map((item, index) => (
+            <div 
+              key={index} 
+              className="flex flex-col items-center text-center space-y-4 md:space-y-6"
+            >
+              {/* Icon Container using Lucide icons as high-quality line-art alternatives */}
+              <div className="flex items-center justify-center p-2">
+                {item.icon}
               </div>
               
-              <h3 className="font-display font-bold text-sm tracking-[0.1em] text-[#1A1A1A] mb-3 uppercase">
-                {badge.title}
-              </h3>
-              
-              <p className="text-[13px] leading-[1.6] text-[#707070] font-body max-w-[280px]">
-                {badge.description}
-                {badge.code && (
-                  <span className="font-bold text-[#1A1A1A]">{badge.code}</span>
-                )}
-                {badge.linkText && (
-                  <a 
-                    href="#" 
-                    className="underline hover:text-[#1A1A1A] transition-colors"
-                  >
-                    {badge.linkText}
-                  </a>
-                )}
-              </p>
+              <div className="space-y-2 md:space-y-3">
+                {/* Title */}
+                <h3 className="font-display text-[14px] md:text-[15px] font-bold uppercase tracking-[0.05em] text-black">
+                  {item.title}
+                </h3>
+                
+                {/* Description */}
+                <p className="font-body text-[13px] md:text-[14px] leading-[1.6] text-[#666666] max-w-[280px] mx-auto">
+                  {item.description.includes('GIVEME10') ? (
+                    <>
+                      Avail 10% Off on your first purchase. 
+                      <br className="hidden md:block" />
+                      Code - <span className="font-bold text-black tracking-wider">GIVEME10</span>
+                    </>
+                  ) : item.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>

@@ -3,63 +3,75 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Search, User, ShoppingBag, ChevronDown } from "lucide-react";
-
-/**
- * Assets from provided list:
- * - Full_Black_Logo-1.png (for solid state)
- * - Full_White_Logo-5.png (for transparent/hero state)
- */
-const ASSETS = {
-  blackLogo: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/Full_Black_Logo-1.png",
-  whiteLogo: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/Full_White_Logo-5.png",
-};
+import { cn } from "@/lib/utils";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      if (window.scrollY > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
     };
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
-    { label: "Everyday Winter", href: "/pages/everyday-winter" },
-    { label: "Topwear", href: "/collections/t-shirts", hasDropdown: true },
-    { label: "Bottomwear", href: "/collections/bottomwear", hasDropdown: true },
-    { label: "Accessories", href: "/collections/accessories", hasDropdown: true },
-    { label: "Exclusive Bundles", href: "/pages/exclusive-bundles-2" },
+  const blackLogo = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/Full_Black_Logo-1.png";
+  const whiteLogo = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/Full_White_Logo-5.png";
+
+  const navLinks = [
+    { name: "Everyday Winter", href: "/pages/everyday-winter" },
+    { 
+      name: "Topwear", 
+      href: "/collections/t-shirts",
+      dropdown: ["Relaxed Fit T-shirts", "Box Fit T-shirts", "Slim Fit T-shirts", "Polos", "Hoodies/Sweatshirts", "Jackets"]
+    },
+    { 
+      name: "Bottomwear", 
+      href: "/collections/bottomwear",
+      dropdown: ["Live-In Pants", "Lounge Pants", "Relaxed Chinos", "Trousers"]
+    },
+    { 
+      name: "Accessories", 
+      href: "#",
+      dropdown: ["Caps", "Bags & Wallets"]
+    },
+    { name: "Exclusive Bundles", href: "/pages/exclusive-bundles-2" },
   ];
 
   return (
-    <>
+    <div className="fixed top-0 left-0 w-full z-50">
       {/* Announcement Bar */}
-      <div className="bg-[#4A392E] text-white overflow-hidden py-[10px] whitespace-nowrap z-[101] relative border-b border-white/10">
-        <div className="animate-marquee flex gap-10 px-10 text-[11px] font-bold tracking-[0.1em] uppercase">
+      <div className="marquee-container h-[35px] flex items-center bg-[#4a392f] text-white">
+        <div className="marquee-content">
           {[...Array(6)].map((_, i) => (
-            <span key={i}>
+            <span key={i} className="text-[11px] font-[500] uppercase tracking-[0.1em] whitespace-nowrap">
               The Year-End Reset | Flat 15% Off on all orders | Just add to cart! | Limited time only.
             </span>
           ))}
         </div>
       </div>
 
-      {/* Main Header */}
+      {/* Main Navigation */}
       <header
-        className={`fixed top-[40px] left-0 w-full h-[80px] z-[100] transition-all duration-300 transform-gpu ${
-          isScrolled
-            ? "bg-white translate-y-[-40px] shadow-sm text-[#111111]"
-            : "bg-transparent text-white"
-        }`}
+        className={cn(
+          "transition-all duration-400 ease-out border-b border-transparent",
+          isScrolled 
+            ? "bg-white py-3 shadow-sm border-gray-100" 
+            : "bg-transparent py-5"
+        )}
       >
-        <div className="container h-full flex items-center justify-between px-5 md:px-[40px] max-w-[1400px]">
+        <div className="container mx-auto px-5 lg:px-10 flex items-center justify-between">
           {/* Logo Section */}
-          <div className="flex-1 flex items-center">
-            <a href="/" className="relative block w-[120px] md:w-[140px] h-[40px]">
+          <div className="flex-1 lg:flex-none">
+            <a href="/" className="block relative h-[25px] w-[140px] md:h-[35px] md:w-[150px]">
               <Image
-                src={isScrolled ? ASSETS.blackLogo : ASSETS.whiteLogo}
+                src={isScrolled ? blackLogo : whiteLogo}
                 alt="Desi Minimals"
                 fill
                 className="object-contain transition-opacity duration-300"
@@ -68,27 +80,35 @@ const Header = () => {
             </a>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center justify-center gap-[30px] flex-[2]">
-            {navItems.map((item) => (
-              <div key={item.label} className="relative group py-2">
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+            {navLinks.map((link) => (
+              <div key={link.name} className="group relative">
                 <a
-                  href={item.href}
-                  className="text-[13px] font-medium tracking-wide flex items-center gap-1 hover:opacity-70 transition-opacity"
-                >
-                  {item.label}
-                  {item.hasDropdown && (
-                    <ChevronDown className="w-3 h-3 translate-y-[1px]" strokeWidth={2.5} />
+                  href={link.href}
+                  className={cn(
+                    "flex items-center gap-1 text-[15px] font-[400] transition-colors duration-300",
+                    isScrolled ? "text-black" : "text-white",
+                    "hover:opacity-70"
                   )}
+                >
+                  {link.name}
+                  {link.dropdown && <ChevronDown size={14} strokeWidth={1.5} />}
                 </a>
-                {/* Simplified dropdown placeholder for UI clone accuracy */}
-                {item.hasDropdown && (
+                
+                {/* Simple Dropdown (Mockup Implementation) */}
+                {link.dropdown && (
                   <div className="absolute top-full left-0 pt-4 hidden group-hover:block">
-                    <div className="bg-white text-[#111111] shadow-xl p-6 min-w-[220px] border border-gray-100 flex flex-col gap-3">
-                      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-1">Explore</div>
-                      <a href="#" className="text-[14px] hover:translate-x-1 transition-transform">New Arrivals</a>
-                      <a href="#" className="text-[14px] hover:translate-x-1 transition-transform">Best Sellers</a>
-                      <a href="#" className="text-[14px] hover:translate-x-1 transition-transform">View All</a>
+                    <div className="bg-white border border-gray-100 shadow-xl min-w-[200px] py-4 rounded-sm">
+                      {link.dropdown.map((item) => (
+                        <a
+                          key={item}
+                          href="#"
+                          className="block px-6 py-2 text-[13px] text-black hover:bg-gray-50 transition-colors"
+                        >
+                          {item}
+                        </a>
+                      ))}
                     </div>
                   </div>
                 )}
@@ -96,61 +116,57 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Right Icons */}
-          <div className="flex-1 flex items-center justify-end gap-5 md:gap-7">
-            <a
-              href="/account"
-              className="hover:opacity-70 transition-opacity hidden md:block"
-              aria-label="Account"
-            >
-              <User className="w-[22px] h-[22px]" strokeWidth={1.5} />
-            </a>
-            <button
-              className="hover:opacity-70 transition-opacity"
+          {/* Icon Utilities */}
+          <div className="flex items-center gap-5 md:gap-6 flex-1 lg:flex-none justify-end">
+            <button 
+              className={cn("transition-colors", isScrolled ? "text-black" : "text-white")}
               aria-label="Search"
             >
-              <Search className="w-[22px] h-[22px]" strokeWidth={1.5} />
+              <Search size={20} strokeWidth={1.5} />
             </button>
-            <a
-              href="/cart"
-              className="hover:opacity-70 transition-opacity flex items-center gap-1"
+            <button 
+              className={cn("transition-colors hidden md:block", isScrolled ? "text-black" : "text-white")}
+              aria-label="Account"
+            >
+              <User size={20} strokeWidth={1.5} />
+            </button>
+            <button 
+              className={cn("transition-colors relative", isScrolled ? "text-black" : "text-white")}
               aria-label="Cart"
             >
-              <div className="relative">
-                <ShoppingBag className="w-[22px] h-[22px]" strokeWidth={1.5} />
-                <span className="absolute -top-1 -right-2 bg-[#4A392E] text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full border border-white/20">
-                  0
-                </span>
-              </div>
-            </a>
+              <ShoppingBag size={20} strokeWidth={1.5} />
+              <span className={cn(
+                "absolute -top-1 -right-2 text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center",
+                isScrolled ? "bg-[#4a392f] text-white" : "bg-white text-black"
+              )}>
+                0
+              </span>
+            </button>
+            {/* Mobile Menu Icon (Handled by the floating menu usually, but adding for header completeness) */}
+            <button className="lg:hidden">
+               <div className={cn("w-6 h-[2px] mb-1.5 transition-colors", isScrolled ? "bg-black" : "bg-white")}></div>
+               <div className={cn("w-6 h-[2px] transition-colors", isScrolled ? "bg-black" : "bg-white")}></div>
+            </button>
           </div>
         </div>
       </header>
-
-      {/* Mobile Sticky Menu Button (Pill Style) */}
-      <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 overflow-hidden ${isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}>
-        <button className="bg-[#4A392E] text-white px-8 py-3.5 rounded-full flex items-center gap-2.5 shadow-2xl hover:scale-105 active:scale-95 transition-all">
-          <div className="flex flex-col gap-1 w-4">
-            <div className="h-[2px] w-full bg-white"></div>
-            <div className="h-[2px] w-2/3 bg-white"></div>
-          </div>
-          <span className="text-[12px] font-bold uppercase tracking-[0.15em]">Menu</span>
-        </button>
-      </div>
-
+      
       <style jsx global>{`
         @keyframes marquee {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
-        .animate-marquee {
-          animation: marquee 25s linear infinite;
+        .marquee-content {
+          display: flex;
+          animation: marquee 30s linear infinite;
+          gap: 60px;
+          padding-right: 60px;
         }
-        .animate-marquee:hover {
+        .marquee-container:hover .marquee-content {
           animation-play-state: paused;
         }
       `}</style>
-    </>
+    </div>
   );
 };
 

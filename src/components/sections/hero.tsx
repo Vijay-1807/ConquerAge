@@ -1,62 +1,61 @@
 import React from 'react';
 import Image from 'next/image';
 
-const HeroSection = () => {
-  // Asset source from provided list
-  const heroImage = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/christmas_banner_1-7.jpg";
+/**
+ * Hero component for the Desi Minimals website.
+ * Features a full-width background image with centered bold text and subtext.
+ * Designed based on "Desi Minimalism" aesthetic.
+ */
+export default function Hero() {
+  const backgroundImage = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/christmas_banner_1-7.jpg";
 
   return (
-    <section className="relative w-full h-screen min-h-[600px] overflow-hidden flex items-end justify-center">
+    <section className="relative w-full h-screen min-h-[600px] overflow-hidden flex items-center justify-center">
       {/* Background Image Container */}
       <div className="absolute inset-0 z-0">
         <Image
-          src={heroImage}
-          alt="Year-End Reset Hero"
+          src={backgroundImage}
+          alt="Year-End Reset Hero Background"
           fill
           priority
           className="object-cover object-center"
           sizes="100vw"
         />
-        {/* Subtle Dark Gradient Overlay for readability - based on art direction */}
-        <div 
-          className="absolute inset-0 bg-black/20" 
-          style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%)' }}
-        />
+        {/* Dark Vignette Overlay for Text Legibility - 30% as per design guidelines */}
+        <div className="absolute inset-0 bg-black/30" />
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-10 w-full max-w-[1400px] px-5 pb-[10%] text-center text-white">
+      {/* Content Container */}
+      <div className="relative z-10 container mx-auto px-5 text-center text-white">
         <div 
-          className="flex flex-col items-center justify-center space-y-4"
-          data-aos="fade-up"
+          className="flex flex-col items-center justify-center space-y-4 md:space-y-6"
+          style={{ transition: 'all 400ms ease-out' }}
         >
-          {/* Header 1: GT Standard Condensed / Impact-style (modeled by font-display and h1 class) */}
+          {/* Main Heading: H1 (Hero) - GT Standard Medium, 64px-72px, 600 weight, Uppercase */}
           <h1 
-            className="font-display font-bold uppercase tracking-[-0.04em] leading-[1.0]"
-            style={{ 
-              fontSize: 'clamp(48px, 8vw, 100px)',
-              textShadow: '0 2px 10px rgba(0,0,0,0.2)'
-            }}
+            className="text-[40px] md:text-[64px] lg:text-[72px] font-semibold uppercase tracking-[-0.02em] leading-[1.1] animate-in fade-in slide-in-from-bottom-5 duration-1000"
+            style={{ fontFamily: 'var(--font-display)' }}
           >
-            YEAR-END RESET
+            Year-End Reset
           </h1>
 
-          {/* Subtext */}
+          {/* Subtext: GT Standard Regular, 16px, Smooth fade-in */}
           <p 
-            className="font-body text-[14px] md:text-[16px] font-normal tracking-[0.02em] leading-[1.6] opacity-90"
-            style={{ maxWidth: '600px' }}
+            className="text-sm md:text-base lg:text-[18px] font-normal tracking-wide animate-in fade-in duration-1000 delay-300"
+            style={{ 
+              fontFamily: 'var(--font-body)',
+              opacity: 0.9
+            }}
           >
             Limited-time benefits available. Just add to cart!
           </p>
         </div>
       </div>
-      
-      {/* Visual Anchor / Just Add to Cart CTA (Subtle hint) */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10">
-        <div className="w-[1px] h-12 bg-white/40 mx-auto mb-4"></div>
+
+      {/* Optional: Scroll indicator or subtle bottom element if present in layout */}
+      <div className="absolute bottom-10 left-0 right-0 flex justify-center z-10">
+        {/* Subtle decorative space or anchor point */}
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}
