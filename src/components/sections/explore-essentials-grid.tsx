@@ -22,13 +22,13 @@ const categories = [
     image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2556-23.jpg",
     link: "/collections/live-in-hoodies-copy"
   },
-  {
-    id: 3,
-    label: "TOPWEAR",
-    title: "Box Fit Tees",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2632-26.jpg",
-    link: "/collections/cropped-solids"
-  },
+    {
+      id: 3,
+      label: "TOPWEAR",
+      title: "Box Fit Tees",
+      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2632-26.jpg",
+      link: "/products/half-zip-polo-brown"
+    },
   {
     id: 4,
     label: "BOTTOMWEAR",
