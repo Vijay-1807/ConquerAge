@@ -8,6 +8,7 @@ import LoaderWrapper from "@/components/LoaderWrapper";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { SidebarContextProvider } from "@/context/SidebarContextProvider";
+import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
   title: {
@@ -111,16 +112,18 @@ export default function RootLayout({
           data-debug="true"
           data-custom-data='{"appName": "YourApp", "version": "1.0.0", "greeting": "hi"}'
         />
-        <LoaderWrapper>
-          <CartProvider>
-            <WishlistProvider>
-              <SidebarContextProvider>
-                <StyledJsxRegistry>{children}</StyledJsxRegistry>
-                <VisualEditsMessenger />
-              </SidebarContextProvider>
-            </WishlistProvider>
-          </CartProvider>
-        </LoaderWrapper>
+<LoaderWrapper>
+            <AuthProvider>
+              <CartProvider>
+                <WishlistProvider>
+                  <SidebarContextProvider>
+                    <StyledJsxRegistry>{children}</StyledJsxRegistry>
+                    <VisualEditsMessenger />
+                  </SidebarContextProvider>
+                </WishlistProvider>
+              </CartProvider>
+            </AuthProvider>
+          </LoaderWrapper>
       </body>
     </html>
   );
