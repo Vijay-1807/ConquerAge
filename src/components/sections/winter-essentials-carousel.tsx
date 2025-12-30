@@ -1,6 +1,8 @@
+"use client";
+
 import React from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 
 /**
  * WinterEssentialsCarousel Component
@@ -21,79 +23,125 @@ interface Product {
 
 const products: Product[] = [
   {
-    id: 'half-zip-polo-brown',
-    name: 'Heavy Relaxed Half Zip Polo — Brown',
+    id: 'product-1',
+    name: 'Lightweight Lounge Pants — Black',
     price: '₹ 1,490.00',
-    imageUrl: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2632-26.jpg',
+    imageUrl: '/hero-images/img1.png',
   },
   {
-    id: '1',
-    name: 'Live-In Hoodie — Black',
-    price: '₹ 2,590.00',
-    imageUrl: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2616_ebee920a-d75f-4f7e-bf10-038212c1a4bc-10.jpg',
+    id: 'product-2',
+    name: 'Lightweight Lounge Pants — Dark Brown',
+    price: '₹ 1,490.00',
+    imageUrl: '/hero-images/img2.png',
   },
   {
-    id: '2',
-    name: 'Live-In Hoodie — Dark Brown',
-    price: '₹ 2,590.00',
-    imageUrl: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/DSC_2385_0e5f3527-aee2-4cc8-8f05-2c61666b0f20-11.jpg',
+    id: 'product-3',
+    name: 'Classic Relaxed Chinos — Muted Green',
+    price: '₹ 2,100.00',
+    imageUrl: '/hero-images/img3.png',
+  },
+  {
+    id: 'product-4',
+    name: 'Classic Relaxed Chinos — Black',
+    price: '₹ 2,100.00',
+    imageUrl: '/hero-images/img4.png',
+  },
+  {
+    id: 'product-5',
+    name: 'Lightweight Lounge Pants — Navy Blue',
+    price: '₹ 1,490.00',
+    imageUrl: '/hero-images/img5.png',
+  },
+  {
+    id: 'product-6',
+    name: 'Classic Relaxed Chinos — Navy Blue',
+    price: '₹ 2,100.00',
+    imageUrl: '/hero-images/img6.png',
+  },
+  {
+    id: 'product-7',
+    name: 'Classic Relaxed Chinos — Navy Blue',
+    price: '₹ 2,100.00',
+    imageUrl: '/hero-images/img7.png',
+  },
+  {
+    id: 'product-8',
+    name: 'Classic Relaxed Chinos — Navy Blue',
+    price: '₹ 2,100.00',
+    imageUrl: '/hero-images/img8.png',
   },
 ];
 
 export default function WinterEssentialsCarousel() {
   return (
+    <>
+      <style jsx global>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
     <section className="bg-white py-[80px]">
       <div className="container px-[20px] max-w-[1440px] mx-auto">
         {/* Header Section */}
-        <div className="flex items-center justify-between mb-[40px]">
-          <h2 className="text-[24px] md:text-[32px] font-semibold uppercase tracking-[0.02em] leading-[1.2]">
-            Winter Essentials
+          <div className="text-center mb-[40px]">
+            <h2 
+              className="text-[28px] md:text-[36px] lg:text-[42px] font-semibold uppercase tracking-[0.02em] leading-[1.2] mb-3 md:mb-4"
+              style={{
+                fontFamily: 'var(--font-display), Inter, sans-serif',
+                letterSpacing: '-0.02em',
+              }}
+            >
+              New Drop Release
           </h2>
-          <div className="flex gap-[12px]">
-            <button 
-              className="w-[36px] h-[36px] flex items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80"
-              aria-label="Previous slide"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button 
-              className="w-[36px] h-[36px] flex items-center justify-center rounded-full bg-primary text-white transition-opacity hover:opacity-80"
-              aria-label="Next slide"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
+            <p className="text-[#666666] text-[14px] md:text-[16px] leading-[1.6] max-w-[600px] mx-auto">
+              Discover our latest collection of essential pieces
+            </p>
         </div>
 
         {/* Product Carousel Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[20px]">
-          {products.map((product) => (
-            <div key={product.id} className="group flex flex-col">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 lg:gap-7">
+            {products.map((product, index) => (
+              <div 
+                key={product.id} 
+                className="group flex flex-col h-full opacity-0"
+                style={{
+                  animation: `fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.05}s forwards`,
+                }}
+              >
               {/* Product Image */}
-              <div className="relative aspect-[4/5] overflow-hidden mb-[16px]">
+              <div className="relative aspect-[4/5] overflow-hidden mb-4 bg-gray-100 rounded-sm">
                 <Image
                   src={product.imageUrl}
                   alt={product.name}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-all duration-700 ease-out group-hover:scale-110"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
+                {/* Overlay on hover */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500 ease-out"></div>
               </div>
 
-              {/* Product Info */}
-              <div className="flex flex-col mb-[24px]">
-                <h3 className="text-[14px] font-semibold uppercase tracking-[0.05em] leading-[1.2] mb-[4px]">
+              {/* Product Info - Fixed height to ensure consistency */}
+              <div className="flex flex-col mb-6 min-h-[60px] flex-grow">
+                <h3 className="text-[14px] font-semibold uppercase tracking-[0.05em] leading-[1.4] mb-2 text-black group-hover:text-black/80 transition-colors duration-300">
                   {product.name}
                 </h3>
-                <p className="text-[14px] text-text-secondary leading-[1.6]">
+                <p className="text-[14px] text-[#666666] leading-[1.6] font-medium">
                   {product.price}
                 </p>
               </div>
 
-              {/* Shop Now Button */}
+              {/* Shop Now Button - Consistent height */}
               <a
                 href={`/products/${product.id}`}
-                className="w-full py-[12px] px-[32px] rounded-full bg-primary text-white text-[12px] font-semibold uppercase tracking-[0.1em] text-center transition-all duration-400 ease-out hover:opacity-90"
+                className="w-full py-3 px-8 rounded-full bg-black text-white text-[12px] font-semibold uppercase tracking-[0.1em] text-center transition-all duration-300 ease-out hover:bg-[#333333] hover:scale-[1.02] active:scale-[0.98]"
               >
                 Shop now
               </a>
@@ -102,5 +150,6 @@ export default function WinterEssentialsCarousel() {
         </div>
       </div>
     </section>
+    </>
   );
 }

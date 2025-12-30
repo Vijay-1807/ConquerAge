@@ -10,17 +10,17 @@ import { Tag, Truck, RotateCcw } from 'lucide-react';
 const TrustBadges: React.FC = () => {
   const trustItems = [
     {
-      icon: <Tag className="w-8 h-8 md:w-10 md:h-10 text-[#FF8A65]" strokeWidth={1.5} />,
+      icon: <Tag className="w-8 h-8 md:w-10 md:h-10 text-black" strokeWidth={1.5} />,
       title: 'Get 10% Off',
       description: 'Avail 10% Off on your first purchase. Code - GIVEME10',
     },
     {
-      icon: <Truck className="w-8 h-8 md:w-10 md:h-10 text-[#FF8A65]" strokeWidth={1.5} />,
+      icon: <Truck className="w-8 h-8 md:w-10 md:h-10 text-black" strokeWidth={1.5} />,
       title: 'Free Shipping',
       description: 'Free shipping on all orders. We ship within 48 hours.',
     },
     {
-      icon: <RotateCcw className="w-8 h-8 md:w-10 md:h-10 text-[#FF8A65]" strokeWidth={1.5} />,
+      icon: <RotateCcw className="w-8 h-8 md:w-10 md:h-10 text-black" strokeWidth={1.5} />,
       title: 'Easy Exchanges & Returns*',
       description: 'Not satisfied with the product? Return within 14 days of delivery. (Read More)',
     }

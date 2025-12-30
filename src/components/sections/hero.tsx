@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { AnimatedText } from '@/components/ui/animated-shiny-text';
 
 /**
  * Hero component for the Desi Minimals website.
@@ -7,10 +8,10 @@ import Image from 'next/image';
  * Designed based on "Desi Minimalism" aesthetic.
  */
 export default function Hero() {
-  const backgroundImage = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/christmas_banner_1-7.jpg";
+  const backgroundImage = "/Gift Box Logo.png";
 
   return (
-    <section className="relative w-full h-screen min-h-[600px] overflow-hidden flex items-center justify-center">
+    <section className="relative w-full h-screen min-h-[600px] overflow-hidden flex items-end justify-center">
       {/* Background Image Container */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -25,23 +26,26 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/30" />
       </div>
 
-      {/* Content Container */}
-      <div className="relative z-10 container mx-auto px-5 text-center text-white">
+      {/* Content Container - Positioned at Bottom */}
+      <div className="relative z-10 container mx-auto px-5 pb-28 sm:pb-32 md:pb-12 lg:pb-16 text-center text-white w-full">
         <div 
-          className="flex flex-col items-center justify-center space-y-4 md:space-y-6"
+          className="flex flex-col items-center justify-center space-y-3 md:space-y-4 lg:space-y-6"
           style={{ transition: 'all 400ms ease-out' }}
         >
-          {/* Main Heading: H1 (Hero) - GT Standard Medium, 64px-72px, 600 weight, Uppercase */}
-          <h1 
-            className="text-[40px] md:text-[64px] lg:text-[72px] font-semibold uppercase tracking-[-0.02em] leading-[1.1] animate-in fade-in slide-in-from-bottom-5 duration-1000"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Year-End Reset
-          </h1>
+          {/* Main Heading: Animated Text */}
+          <AnimatedText
+            text="Year-End Reset"
+            gradientColors="linear-gradient(90deg, #ffffff, #e0e0e0, #ffffff)"
+            gradientAnimationDuration={2}
+            hoverEffect={true}
+            className="py-0"
+            textClassName="text-[32px] sm:text-[40px] md:text-[48px] lg:text-[56px] xl:text-[64px] font-semibold uppercase tracking-[-0.02em] leading-[1.1]"
+            textStyle={{ fontFamily: 'var(--font-display)' }}
+          />
 
-          {/* Subtext: GT Standard Regular, 16px, Smooth fade-in */}
+          {/* Subtext: Responsive sizing */}
           <p 
-            className="text-sm md:text-base lg:text-[18px] font-normal tracking-wide animate-in fade-in duration-1000 delay-300"
+            className="text-xs sm:text-sm md:text-base lg:text-[16px] xl:text-[18px] font-normal tracking-wide animate-in fade-in duration-1000 delay-300 px-4"
             style={{ 
               fontFamily: 'var(--font-body)',
               opacity: 0.9
@@ -50,11 +54,6 @@ export default function Hero() {
             Limited-time benefits available. Just add to cart!
           </p>
         </div>
-      </div>
-
-      {/* Optional: Scroll indicator or subtle bottom element if present in layout */}
-      <div className="absolute bottom-10 left-0 right-0 flex justify-center z-10">
-        {/* Subtle decorative space or anchor point */}
       </div>
     </section>
   );

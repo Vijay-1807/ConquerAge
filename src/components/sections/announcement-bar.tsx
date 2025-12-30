@@ -10,7 +10,8 @@ const AnnouncementBar = () => {
 
   return (
     <div 
-      className="relative w-full overflow-hidden bg-[#4a392f] py-[10px] sm:py-[12px] z-[100]"
+      className="relative w-full overflow-hidden py-[10px] sm:py-[12px] z-[100]"
+      style={{ backgroundColor: '#000000' }}
     >
       <div className="flex whitespace-nowrap">
         <div 
@@ -19,10 +20,11 @@ const AnnouncementBar = () => {
           {items.map((text, index) => (
             <span
               key={`first-${index}`}
-              className="inline-block text-white font-display text-[11px] font-medium uppercase tracking-[0.12em] px-[30px] sm:px-[40px]"
+              className="inline-block font-display text-[11px] font-medium uppercase tracking-[0.12em] px-[30px] sm:px-[40px]"
               style={{
                 fontFamily: 'var(--font-display)',
                 lineHeight: '1.2',
+                color: '#FFFFFF',
               }}
             >
               {text}
@@ -36,10 +38,11 @@ const AnnouncementBar = () => {
           {items.map((text, index) => (
             <span
               key={`second-${index}`}
-              className="inline-block text-white font-display text-[11px] font-medium uppercase tracking-[0.12em] px-[30px] sm:px-[40px]"
+              className="inline-block font-display text-[11px] font-medium uppercase tracking-[0.12em] px-[30px] sm:px-[40px]"
               style={{
                 fontFamily: 'var(--font-display)',
                 lineHeight: '1.2',
+                color: '#FFFFFF',
               }}
             >
               {text}

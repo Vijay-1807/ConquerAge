@@ -1,0 +1,131 @@
+:root {
+  --color-accent: #e6e0d8;
+}
+
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--color-accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  pointer-events: all;
+  overflow: hidden;
+}
+
+.loader-overlay-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 2rem;
+}
+
+.loader-logo-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.loader-brand-logo {
+  max-width: 700px;
+  width: 85%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.loader-text {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.loader-counter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.loader-counter p {
+  font-size: 120px;
+  text-align: right;
+  text-transform: uppercase;
+  font-family: "Manrope", sans-serif;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.loader-counter p span {
+  position: relative;
+  color: #000000;
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .loader-overlay-content {
+    padding: 1.5rem;
+  }
+  .loader-brand-logo {
+    max-width: 450px;
+    width: 90%;
+  }
+  .loader-text {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+  .loader-counter p {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .loader-overlay-content {
+    padding: 1rem;
+  }
+  .loader-brand-logo {
+    max-width: 350px;
+    width: 85%;
+  }
+  .loader-text {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .loader-counter p {
+    font-size: 60px;
+  }
+}
+
+@media (max-height: 800px) {
+  .loader-counter p {
+    font-size: 100px;
+  }
+  .loader-text {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+}
+
+@media (max-height: 600px) {
+  .loader-counter p {
+    font-size: 80px;
+  }
+  .loader-text {
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
+

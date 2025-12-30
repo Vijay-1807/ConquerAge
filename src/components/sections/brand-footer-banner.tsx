@@ -4,81 +4,114 @@ import Image from 'next/image';
 /**
  * BrandFooterBanner Component
  * 
- * Clones the "MADE FOR REAL LIFE" section with a dark brown background,
- * featuring a large heading and a supporting two-image lifestyle composition.
- * 
- * Base Styles used from globals.css and high_level_design:
- * - Background: #4A392F (var(--primary))
- * - Typography: GT Standard Medium (Inter fallback), Uppercase
- * - Padding: 80px Vertical
+ * Premium brand story section with black background,
+ * featuring elegant typography and refined lifestyle imagery.
  */
 const BrandFooterBanner = () => {
-  // Asset provided in the prompt
-  const mainImage = "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/4e7f6a4a-880f-435e-b117-480dbc5846c8-desiminimals-com/assets/images/combo_banner_1-29.jpg";
+  const mainImage = "/swap.png";
 
   return (
-    <section className="relative w-full bg-[#4A392F] overflow-hidden py-[80px] md:py-[100px]">
-      <div className="container mx-auto px-5 lg:px-10 max-w-[1440px]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+    <section className="relative w-full bg-black overflow-hidden py-[100px] md:py-[140px] lg:py-[160px]">
+      {/* Subtle Background Effects */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.02)_0%,transparent_50%)] pointer-events-none"></div>
+      
+      <div className="container mx-auto px-5 lg:px-10 max-w-[1440px] relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           
           {/* Left Side: Lifestyle Image Composition */}
           <div 
-            className="relative flex items-end justify-center lg:justify-start space-x-4 md:space-x-8 h-[400px] md:h-[600px]"
+            className="relative flex items-end justify-center lg:justify-start space-x-3 md:space-x-6 h-[450px] md:h-[650px] lg:h-[700px]"
             data-aos="fade-up"
+            data-aos-duration="1000"
           >
             {/* Main Lifestyle Image */}
-            <div className="relative w-[180px] md:w-[280px] h-[300px] md:h-[450px] overflow-hidden grayscale-[20%] opacity-90 transition-opacity duration-700 hover:opacity-100">
+            <div className="relative w-[200px] md:w-[320px] h-[320px] md:h-[500px] overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10 pointer-events-none"></div>
+              <div className="absolute inset-0 border border-white/10 z-10 pointer-events-none"></div>
               <Image
                 src={mainImage}
-                alt="Made for real life lifestyle"
+                alt="Premium lifestyle collection"
                 fill
-                className="object-cover"
-                sizes="(max-width: 768px) 180px, 280px"
+                className="object-cover transition-all duration-1000 group-hover:scale-105 group-hover:brightness-110"
+                sizes="(max-width: 768px) 200px, 320px"
               />
             </div>
             
-            {/* Offset Secondary Image (Reusing same asset to simulate the multi-image look from screenshots) */}
-            <div className="relative w-[150px] md:w-[240px] h-[250px] md:h-[380px] overflow-hidden grayscale-[10%] mb-12 opacity-80 transition-opacity duration-700 hover:opacity-100">
+            {/* Offset Secondary Image */}
+            <div className="relative w-[160px] md:w-[260px] h-[280px] md:h-[420px] overflow-hidden mb-16 group">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10 pointer-events-none"></div>
+              <div className="absolute inset-0 border border-white/10 z-10 pointer-events-none"></div>
               <Image
                 src={mainImage}
                 alt="Lifestyle detail"
                 fill
-                className="object-cover object-right"
-                sizes="(max-width: 768px) 150px, 240px"
+                className="object-cover object-right transition-all duration-1000 group-hover:scale-105 group-hover:brightness-110"
+                sizes="(max-width: 768px) 160px, 260px"
               />
             </div>
           </div>
 
           {/* Right Side: Typography Content */}
           <div 
-            className="flex flex-col justify-center text-center lg:text-left text-white"
+            className="flex flex-col justify-center text-center lg:text-left text-white space-y-6 md:space-y-8"
             data-aos="fade-up"
             data-aos-delay="200"
+            data-aos-duration="1000"
           >
-            <span className="font-small-caps text-[10px] md:text-[12px] tracking-[0.2em] mb-4 opacity-70">
-              DESI MINIMALS
-            </span>
-            <h2 className="text-[40px] md:text-[64px] lg:text-[72px] font-semibold leading-[1.1] mb-6 tracking-tight uppercase">
-              MADE FOR <br className="hidden md:block" /> REAL LIFE.
+            {/* Label */}
+            <div className="inline-flex items-center space-x-3 mb-2">
+              <div className="h-px w-12 bg-white/30"></div>
+              <span 
+                className="text-[11px] md:text-[13px] tracking-[0.25em] font-medium uppercase opacity-80"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                OUR PHILOSOPHY
+              </span>
+              <div className="h-px w-12 bg-white/30"></div>
+            </div>
+
+            {/* Main Heading */}
+            <h2 
+              className="text-[48px] md:text-[72px] lg:text-[88px] xl:text-[96px] font-semibold leading-[0.95] mb-4 tracking-[-0.02em] uppercase"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              <span className="block">CRAFTED FOR</span>
+              <span className="block">EVERYDAY</span>
+              <span className="block">ELEGANCE</span>
             </h2>
-            <p className="text-[16px] md:text-[18px] font-normal leading-relaxed opacity-80 max-w-[450px] mx-auto lg:mx-0">
-              Clothing for the everyday. Designed for the real moments, real people, and real comfortable days.
+
+            {/* Description */}
+            <p 
+              className="text-[17px] md:text-[19px] lg:text-[20px] font-light leading-[1.7] opacity-85 max-w-[520px] mx-auto lg:mx-0"
+              style={{ fontFamily: 'var(--font-body)' }}
+            >
+              Where timeless design meets modern comfort. Each piece is thoughtfully created 
+              for those who value quality and effortless style.
             </p>
             
-            <div className="mt-10">
+            {/* CTA Button */}
+            <div className="mt-8 md:mt-12">
               <a 
-                href="/collections/t-shirts" 
-                className="inline-block border border-white text-white px-10 py-4 rounded-full text-[12px] font-semibold uppercase tracking-[0.15em] transition-all duration-400 hover:bg-white hover:text-[#4A392F]"
+                href="/pages/our-story" 
+                className="group relative inline-flex items-center justify-center overflow-hidden border border-white/30 text-white px-12 py-5 rounded-full text-[13px] font-semibold uppercase tracking-[0.2em] transition-all duration-500 hover:border-white hover:bg-white/10 backdrop-blur-sm"
+                style={{ fontFamily: 'var(--font-display)' }}
               >
-                Explore More
+                <span className="relative z-10 flex items-center space-x-2">
+                  <span>View our story</span>
+                  <svg 
+                    className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </span>
               </a>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Subtle Grain Overlay for visual texture consistency */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')]"></div>
     </section>
   );
 };

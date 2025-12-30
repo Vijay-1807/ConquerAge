@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -14,42 +15,42 @@
   --color-popover: #ffffff;
   --color-popover-foreground: #000000;
 
-  --color-primary: #4a392f;
+  --color-primary: #000000;
   --color-primary-foreground: #ffffff;
 
   --color-secondary: #f5f5f5;
-  --color-secondary-foreground: #4a392f;
+  --color-secondary-foreground: #000000;
 
   --color-muted: #f5f5f5;
   --color-muted-foreground: #666666;
 
-  --color-accent: #f7cd8b;
-  --color-accent-foreground: #000000;
+  --color-accent: #000000;
+  --color-accent-foreground: #ffffff;
 
   --color-destructive: #ef4444;
   --color-destructive-foreground: #fafafa;
 
   --color-border: #e8e8e8;
   --color-input: #e8e8e8;
-  --color-ring: #4a392f;
+  --color-ring: #000000;
 
-  --color-tertiary: #9b896b;
+  --color-tertiary: #000000;
   --color-text-secondary: #666666;
 
-  --color-chart-1: #4a392f;
-  --color-chart-2: #9b896b;
-  --color-chart-3: #f7cd8b;
+  --color-chart-1: #000000;
+  --color-chart-2: #666666;
+  --color-chart-3: #999999;
   --color-chart-4: #000000;
   --color-chart-5: #666666;
 
   --color-sidebar: #f7f7f7;
   --color-sidebar-foreground: #404040;
-  --color-sidebar-primary: #4a392f;
+  --color-sidebar-primary: #000000;
   --color-sidebar-primary-foreground: #ffffff;
   --color-sidebar-accent: #f0f0f0;
-  --color-sidebar-accent-foreground: #4a392f;
+  --color-sidebar-accent-foreground: #000000;
   --color-sidebar-border: #e8e8e8;
-  --color-sidebar-ring: #4a392f;
+  --color-sidebar-ring: #000000;
 
   --font-display: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
@@ -93,19 +94,19 @@
     --card-foreground: #000000;
     --popover: #ffffff;
     --popover-foreground: #000000;
-    --primary: #4a392f;
+    --primary: #000000;
     --primary-foreground: #ffffff;
     --secondary: #f5f5f5;
-    --secondary-foreground: #4a392f;
+    --secondary-foreground: #000000;
     --muted: #f5f5f5;
     --muted-foreground: #666666;
-    --accent: #f7cd8b;
-    --accent-foreground: #000000;
+    --accent: #000000;
+    --accent-foreground: #ffffff;
     --destructive: #ef4444;
     --destructive-foreground: #fafafa;
     --border: #e8e8e8;
     --input: #e8e8e8;
-    --ring: #4a392f;
+    --ring: #000000;
     --radius: 0.5rem;
   }
 
@@ -199,14 +200,14 @@
   }
 
   .input-underlined:focus {
-    border-bottom-color: var(--color-primary);
+    border-bottom-color: #000000;
   }
 
   .marquee-container {
     display: flex;
     overflow: hidden;
     white-space: nowrap;
-    background-color: var(--color-primary);
+    background-color: #000000;
     color: white;
     padding: 8px 0;
     font-size: 11px;
@@ -237,7 +238,7 @@
     position: fixed;
     bottom: 24px;
     left: 24px;
-    background-color: var(--color-primary);
+    background-color: #000000;
     color: white;
     padding: 12px 24px;
     border-radius: 9999px;
@@ -255,5 +256,49 @@
   .section-padding {
     padding-top: 80px;
     padding-bottom: 80px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thumb-gray-300::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    border-radius: 4px;
+  }
+
+  .scrollbar-thumb-gray-300::-webkit-scrollbar-thumb:hover {
+    background-color: #9ca3af;
+  }
+
+  .scrollbar-track-transparent::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Ensure scrollbar is visible on desktop and smooth scrolling */
+  @media (min-width: 1024px) {
+    .lg\:scrollbar-thin {
+      scrollbar-width: thin;
+      scrollbar-color: #d1d5db transparent;
+    }
+    
+    .lg\:overflow-y-scroll {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
   }
 }

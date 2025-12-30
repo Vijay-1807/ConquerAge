@@ -3,9 +3,9 @@ import React from 'react';
 const BrandPhilosophy = () => {
   return (
     <section 
-      className="w-full bg-[#4A392F] text-[#FFFFFF] py-[60px] md:py-[80px] px-5 flex flex-col items-center justify-center text-center"
+      className="w-full bg-black text-white py-[60px] md:py-[80px] px-5 flex flex-col items-center justify-center text-center"
       style={{
-        backgroundColor: '#4A392F',
+        backgroundColor: '#000000',
         minHeight: '280px'
       }}
     >
