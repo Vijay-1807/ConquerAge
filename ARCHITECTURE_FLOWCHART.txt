@@ -1,0 +1,227 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║           CLOTHING BRAND E-COMMERCE - COMPLETE ARCHITECTURE FLOW             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           🌐 CLIENT (Browser)                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐                  │
+│    │   Home      │    │  Products   │    │   Cart      │                  │
+│    │   Page      │    │   Page      │    │  Checkout   │                  │
+│    └──────┬──────┘    └──────┬──────┘    └──────┬──────┘                  │
+│           │                  │                   │                          │
+│           └──────────────────┴───────────────────┘                          │
+│                            │                                                  │
+│                    ┌───────▼────────┐                                        │
+│                    │  Next.js App  │                                        │
+│                    │   (Frontend)   │                                        │
+│                    └───────┬────────┘                                        │
+└────────────────────────────┼─────────────────────────────────────────────────┘
+                             │
+                             │ HTTPS Request
+                             │
+┌────────────────────────────▼─────────────────────────────────────────────────┐
+│                    🖥️  VPS KVM 2 SERVER                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                      🔒 Nginx (Port 443)                              │  │
+│  │  • SSL/TLS Certificate (Let's Encrypt)                              │  │
+│  │  • Rate Limiting (100 req/min per IP)                               │  │
+│  │  • Gzip Compression                                                  │  │
+│  │  • Security Headers (CSP, HSTS, X-Frame-Options)                    │  │
+│  │  • Static File Caching                                               │  │
+│  └───────────────────────────┬──────────────────────────────────────────┘  │
+│                              │                                               │
+│  ┌───────────────────────────▼──────────────────────────────────────────┐  │
+│  │              ⚡ Next.js Application (Port 3000)                        │  │
+│  │  • Production Build (next build)                                       │  │
+│  │  • PM2 Process Manager (Auto-restart)                                 │  │
+│  │  • Environment Variables (.env.local)                                 │  │
+│  └───────────────────────────┬──────────────────────────────────────────┘  │
+│                              │                                               │
+│  ┌───────────────────────────▼──────────────────────────────────────────┐  │
+│  │                    📡 API ROUTES (Backend)                             │  │
+│  ├───────────────────────────────────────────────────────────────────────┤  │
+│  │                                                                       │  │
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐              │  │
+│  │  │ /api/auth    │  │/api/products │  │ /api/cart    │              │  │
+│  │  │              │  │              │  │              │              │  │
+│  │  │ POST /login  │  │ GET /list    │  │ GET /items   │              │  │
+│  │  │ POST /register│ │ GET /[id]    │  │ POST /add    │              │  │
+│  │  │ GET /session │  │ GET /search  │  │ PUT /update  │              │  │
+│  │  │ POST /logout │  │ GET /filter  │  │ DELETE /[id] │              │  │
+│  │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘              │  │
+│  │         │                 │                  │                        │  │
+│  │  ┌──────▼───────┐  ┌──────▼───────┐  ┌──────▼───────┐              │  │
+│  │  │ /api/orders  │  │/api/payments │  │ /api/admin   │              │  │
+│  │  │              │  │              │  │              │              │  │
+│  │  │ POST /create │  │ POST /intent │  │ GET /products│              │  │
+│  │  │ GET /list    │  │ POST /webhook│  │ POST /product│              │  │
+│  │  │ GET /[id]    │  │ POST /verify │  │ GET /orders  │              │  │
+│  │  │ PUT /[id]    │  │ POST /refund │  │ GET /analytics│             │  │
+│  │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘              │  │
+│  │         │                 │                  │                        │  │
+│  └─────────┼─────────────────┼──────────────────┼──────────────────────┘  │
+│            │                 │                  │                          │
+│  ┌─────────▼─────────────────▼──────────────────▼──────────────────────┐  │
+│  │                    🔧 Drizzle ORM Layer                              │  │
+│  │  • Type-safe SQL queries                                             │  │
+│  │  • Automatic parameterization (SQL injection protection)            │  │
+│  │  • Connection pooling                                                │  │
+│  │  • Migrations                                                        │  │
+│  └───────────────────────────┬──────────────────────────────────────────┘  │
+│                              │                                               │
+└──────────────────────────────┼───────────────────────────────────────────────┘
+                               │
+                               │ PostgreSQL Protocol (SSL)
+                               │
+┌──────────────────────────────▼───────────────────────────────────────────────┐
+│                    🗄️  PostgreSQL Database (Port 5432)                        │
+├───────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
+│  │   users      │  │  products    │  │   orders     │  │   payments   │   │
+│  │              │  │              │  │              │  │              │   │
+│  │ • id         │  │ • id         │  │ • id         │  │ • id         │   │
+│  │ • email      │  │ • name       │  │ • user_id    │  │ • order_id   │   │
+│  │ • password   │  │ • price      │  │ • total      │  │ • amount     │   │
+│  │ • name       │  │ • images     │  │ • status     │  │ • status     │   │
+│  │ • role       │  │ • variants   │  │ • address    │  │ • intent_id  │   │
+│  └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘   │
+│                                                                               │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
+│  │   carts      │  │cart_items    │  │  reviews     │  │  coupons     │   │
+│  │              │  │              │  │              │  │              │   │
+│  │ • id         │  │ • id         │  │ • id         │  │ • id         │   │
+│  │ • user_id    │  │ • cart_id    │  │ • product_id │  │ • code       │   │
+│  │ • session_id │  │ • variant_id │  │ • user_id    │  │ • type       │   │
+│  │ • created_at │  │ • quantity   │  │ • rating     │  │ • value      │   │
+│  └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘   │
+│                                                                               │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │  📊 Database Features:                                                │   │
+│  │  • ACID Transactions                                                  │   │
+│  │  • Full-Text Search (products.name, description)                     │   │
+│  │  • JSONB Support (product variants, metadata)                        │   │
+│  │  • Indexes (email, slug, user_id, product_id)                        │   │
+│  │  • Automated Daily Backups                                           │   │
+│  │  • Connection Pooling (pgBouncer)                                     │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                        🔌 EXTERNAL SERVICES                                   │
+├───────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐           │
+│  │   ☁️ Cloudinary   │  │  💳 Stripe/      │  │  📧 Email        │           │
+│  │   (Image CDN)     │  │     Razorpay     │  │   Service        │           │
+│  │                   │  │                  │  │                  │           │
+│  │ • Image Storage   │  │ • Payment       │  │ • Order          │           │
+│  │ • CDN Delivery    │  │   Processing    │  │   Confirmation   │           │
+│  │ • Auto-optimize   │  │ • Webhooks      │  │ • Password       │           │
+│  │ • Transformations │  │ • Refunds       │  │   Reset          │           │
+│  │ • Responsive      │  │ • Subscriptions │  │ • Newsletter     │           │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘           │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         📋 TECHNOLOGY STACK                                  ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                                                                              ║
+║  Component          │  Technology        │  Why                            ║
+║  ───────────────────┼────────────────────┼─────────────────────────────────║
+║  Frontend           │  Next.js 15        │  React, SSR, ISR, TypeScript    ║
+║  Backend            │  Next.js API Routes│  Built-in, No extra server       ║
+║  Database           │  PostgreSQL 15+    │  ACID, Scalable, JSON support   ║
+║  ORM                │  Drizzle ORM       │  Type-safe, Fast, Already setup  ║
+║  Authentication     │  Better Auth       │  Modern, Secure, Already setup   ║
+║  Payments           │  Stripe/Razorpay   │  Industry standard, Secure       ║
+║  Images             │  Cloudinary        │  CDN, Auto-optimize, Transform   ║
+║  Reverse Proxy      │  Nginx             │  SSL, Rate limit, Performance    ║
+║  Process Manager    │  PM2               │  Auto-restart, Monitoring        ║
+║  Deployment         │  VPS KVM 2         │  Full control, Cost-effective    ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      🔄 REQUEST FLOW EXAMPLE                                 ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                                                                              ║
+║  1. User clicks "Add to Cart"                                               ║
+║     ↓                                                                        ║
+║  2. Browser → HTTPS → Nginx (SSL termination)                                ║
+║     ↓                                                                        ║
+║  3. Nginx → Next.js API Route (/api/cart)                                   ║
+║     ↓                                                                        ║
+║  4. API Route → Better Auth (Verify session)                                ║
+║     ↓                                                                        ║
+║  5. API Route → Drizzle ORM (Type-safe query)                               ║
+║     ↓                                                                        ║
+║  6. Drizzle → PostgreSQL (Parameterized query)                               ║
+║     ↓                                                                        ║
+║  7. PostgreSQL → Returns cart data                                          ║
+║     ↓                                                                        ║
+║  8. Drizzle → Maps to TypeScript types                                      ║
+║     ↓                                                                        ║
+║  9. API Route → Validates & processes                                       ║
+║     ↓                                                                        ║
+║  10. API Route → Returns JSON response                                      ║
+║     ↓                                                                        ║
+║  11. Nginx → Browser (Compressed response)                                  ║
+║     ↓                                                                        ║
+║  12. React updates UI                                                        ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      🔒 SECURITY LAYERS                                      ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                                                                              ║
+║  Layer 1: Nginx                                                              ║
+║  • SSL/TLS Encryption                                                        ║
+║  • Rate Limiting (DDoS protection)                                          ║
+║  • Security Headers (CSP, HSTS, XSS protection)                             ║
+║  • IP Whitelisting (Admin routes)                                            ║
+║                                                                              ║
+║  Layer 2: Next.js API Routes                                                 ║
+║  • Input Validation (Zod schemas)                                            ║
+║  • Authentication Middleware                                                 ║
+║  • CORS Configuration                                                        ║
+║  • Request Size Limits                                                       ║
+║                                                                              ║
+║  Layer 3: Drizzle ORM                                                        ║
+║  • SQL Injection Protection (Parameterized queries)                          ║
+║  • Type Safety (Prevents runtime errors)                                    ║
+║  • Connection Pooling (Prevents connection exhaustion)                       ║
+║                                                                              ║
+║  Layer 4: PostgreSQL                                                         ║
+║  • SSL Connections                                                           ║
+║  • User Privileges (Least privilege principle)                               ║
+║  • Row-Level Security (Optional)                                             ║
+║  • Encrypted Backups                                                         ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      ✅ FINAL RECOMMENDATION                                  ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                                                                              ║
+║  ✅ Backend:  Next.js API Routes (Perfect - Already using!)                 ║
+║  ✅ Database: PostgreSQL 15+ (Best for production e-commerce)                ║
+║  ✅ ORM:      Drizzle ORM (Perfect - Already installed!)                    ║
+║  ✅ Auth:     Better Auth (Perfect - Already installed!)                    ║
+║  ✅ Deploy:   VPS KVM 2 (Great choice!)                                      ║
+║                                                                              ║
+║  Why PostgreSQL?                                                             ║
+║  • ACID compliance (Critical for orders & payments)                          ║
+║  • JSON/JSONB support (Perfect for product variants)                        ║
+║  • Full-text search (Built-in product search)                               ║
+║  • Scalability (Handles millions of products/orders)                        ║
+║  • Free & Open Source (No licensing costs)                                  ║
+║  • Battle-tested (Used by major e-commerce platforms)                       ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
