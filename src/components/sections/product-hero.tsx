@@ -2,8 +2,12 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Heart, ChevronDown, X, ChevronRight, Star, Truck, CreditCard } from 'lucide-react';
 import { Product } from '@/lib/products';
+import { useCart } from '@/context/CartContext';
+import { useWishlist } from '@/context/WishlistContext';
 
 const colorVariants = [
   { name: 'Caprice', img: 'https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/2e68df56-8db2-4d64-98fa-5e310d52a944-vahro-in/assets/images/Vahro-Ai-Edited-Mockup-2-3.jpg' },
@@ -202,6 +206,10 @@ interface ProductHeroProps {
 }
 
 export default function ProductHero({ product }: ProductHeroProps) {
+  const router = useRouter();
+  const { addToCart, items } = useCart();
+  const { toggleWishlist, isInWishlist } = useWishlist();
+  
   // Use product images, filter out any invalid/empty images
   // Limit to 5 images maximum (keep duplicates as user wants 5 of same image)
   const productImages = (product?.images || [])
@@ -217,6 +225,30 @@ export default function ProductHero({ product }: ProductHeroProps) {
   const [activePanel, setActivePanel] = useState<'style' | 'fabric' | 'fit' | null>(null);
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
+
+  const inWishlist = product ? isInWishlist(product.id) : false;
+  
+  // Check if product with selected color and size is in cart
+  const isInCart = product ? items.some(item => {
+    const itemId = `${product.id}-${selectedColor}-${selectedSize}`;
+    return item.id === itemId;
+  }) : false;
+
+  const handleAddToCart = () => {
+    if (!product) return;
+    addToCart(product, selectedColor, selectedSize, 1);
+  };
+
+  const handleBuyNow = () => {
+    if (!product) return;
+    addToCart(product, selectedColor, selectedSize, 1);
+    router.push('/cart');
+  };
+
+  const handleWishlistToggle = () => {
+    if (!product) return;
+    toggleWishlist(product);
+  };
 
   const toggleAccordion = (name: string) => {
     setOpenAccordion(openAccordion === name ? null : name);
@@ -297,8 +329,16 @@ export default function ProductHero({ product }: ProductHeroProps) {
                 <h1 className="text-[24px] md:text-[28px] lg:text-[32px] font-medium leading-[1.2] text-black pr-4">
                   {product?.name || 'The Caprice Linen Stripes Shirt'}
                 </h1>
-                <button className="p-2 hover:opacity-70 transition-opacity flex-shrink-0">
-                  <Heart size={22} strokeWidth={1.5} />
+                <button 
+                  onClick={handleWishlistToggle}
+                  className="p-2 hover:opacity-70 transition-opacity flex-shrink-0"
+                  aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
+                >
+                  <Heart 
+                    size={22} 
+                    strokeWidth={1.5}
+                    className={inWishlist ? "fill-red-500 text-red-500" : "text-black"}
+                  />
                 </button>
               </div>
 
@@ -410,10 +450,25 @@ export default function ProductHero({ product }: ProductHeroProps) {
 
               {/* Action Buttons */}
               <div className="flex flex-col gap-3 mb-10">
-                <button className="w-full py-4 px-8 rounded-full border border-black text-xs font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-all duration-300">
-                  Add to Cart
-                </button>
-                <button className="w-full py-4 px-8 rounded-full bg-black text-white text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-all duration-300">
+                {isInCart ? (
+                  <Link
+                    href="/cart"
+                    className="w-full py-4 px-8 rounded-full border border-black text-xs font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-all duration-300 text-center"
+                  >
+                    View Bag
+                  </Link>
+                ) : (
+                  <button 
+                    onClick={handleAddToCart}
+                    className="w-full py-4 px-8 rounded-full border border-black text-xs font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-all duration-300"
+                  >
+                    Add to Cart
+                  </button>
+                )}
+                <button 
+                  onClick={handleBuyNow}
+                  className="w-full py-4 px-8 rounded-full bg-black text-white text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-all duration-300"
+                >
                   Buy It Now
                 </button>
               </div>

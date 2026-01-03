@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
 import StyledJsxRegistry from "@/lib/registry";
 import LoaderWrapper from "@/components/LoaderWrapper";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import { ReviewProvider } from "@/context/ReviewContext";
 import { SidebarContextProvider } from "@/context/SidebarContextProvider";
-import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
   title: {
@@ -95,12 +94,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        <Script
-          id="orchids-browser-logs"
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/orchids-browser-logs.js"
-          strategy="afterInteractive"
-          data-orchids-project-id="4e7f6a4a-880f-435e-b117-480dbc5846c8"
-        />
         <ErrorReporter />
         <Script
           src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts//route-messenger.js"
@@ -112,18 +105,17 @@ export default function RootLayout({
           data-debug="true"
           data-custom-data='{"appName": "YourApp", "version": "1.0.0", "greeting": "hi"}'
         />
-<LoaderWrapper>
-            <AuthProvider>
-              <CartProvider>
-                <WishlistProvider>
-                  <SidebarContextProvider>
-                    <StyledJsxRegistry>{children}</StyledJsxRegistry>
-                    <VisualEditsMessenger />
-                  </SidebarContextProvider>
-                </WishlistProvider>
-              </CartProvider>
-            </AuthProvider>
-          </LoaderWrapper>
+        <LoaderWrapper>
+          <CartProvider>
+            <WishlistProvider>
+              <ReviewProvider>
+                <SidebarContextProvider>
+                  <StyledJsxRegistry>{children}</StyledJsxRegistry>
+                </SidebarContextProvider>
+              </ReviewProvider>
+            </WishlistProvider>
+          </CartProvider>
+        </LoaderWrapper>
       </body>
     </html>
   );

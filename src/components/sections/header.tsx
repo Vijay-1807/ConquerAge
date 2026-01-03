@@ -17,9 +17,13 @@ const Header = () => {
   const { getTotalItems } = useCart();
   const { items: wishlistItems } = useWishlist();
   
-  // Force dark navbar on product pages
+  // Check if we're on the home page (hero page)
+  const isHomePage = pathname === "/";
+  // Force beige navbar on product pages
   const isProductPage = pathname?.startsWith("/products");
-  const shouldShowDarkNav = isScrolled || isProductPage;
+  // On home page: transparent when at top, beige when scrolled
+  // On other pages: always beige
+  const shouldShowDarkNav = isHomePage ? isScrolled : true;
   
   const cartItemCount = getTotalItems();
   const wishlistItemCount = wishlistItems.length;
@@ -43,8 +47,9 @@ const Header = () => {
   }, [isMobileMenuOpen]);
 
   useEffect(() => {
-    // On product pages, always show dark navbar
-    if (isProductPage) {
+    // On home page, handle scroll to show/hide navbar
+    // On other pages, always show beige navbar
+    if (!isHomePage) {
       setIsScrolled(true);
       return;
     }
@@ -59,33 +64,34 @@ const Header = () => {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isProductPage]);
+  }, [isHomePage]);
 
   const blackLogo = "/1.png";
   const whiteLogo = "/2.png";
 
   const navLinks = [
     { 
-      name: "Everyday Winter", 
-      href: "/pages/everyday-winter",
-      dropdown: ["Winter Essentials", "Hoodies", "Sweatshirts", "Jackets"]
+      name: "Drop 1", 
+      href: "/collections/drop-1",
+      dropdown: ["New Arrivals", "Featured Items", "Best Sellers", "Limited Edition"]
     },
     { 
-      name: "Topwear", 
-      href: "/collections/t-shirts",
-      dropdown: ["Relaxed Fit T-shirts", "Box Fit T-shirts", "Slim Fit T-shirts", "Polos", "Hoodies/Sweatshirts", "Jackets"]
+      name: "Bundles", 
+      href: "/collections/bundles",
+      dropdown: ["Winter Bundles", "Summer Bundles", "Complete Sets", "Special Offers"]
     },
     { 
-      name: "Bottomwear", 
-      href: "/collections/bottomwear",
-      dropdown: ["Live-In Pants", "Lounge Pants", "Relaxed Chinos", "Trousers"]
+      name: "About", 
+      href: "/pages/about"
     },
     { 
-      name: "Accessories", 
-      href: "#",
-      dropdown: ["Caps", "Bags & Wallets"]
+      name: "Contact", 
+      href: "/pages/contact"
     },
-    { name: "Exclusive Bundles", href: "/pages/exclusive-bundles-2" },
+    { 
+      name: "Blog", 
+      href: "/blog"
+    },
   ];
 
   return (
@@ -106,7 +112,7 @@ const Header = () => {
         className={cn(
           "transition-all duration-400 ease-out border-b border-transparent",
           shouldShowDarkNav 
-            ? "bg-[#e6e0d8] py-3 shadow-sm border-gray-100" 
+            ? "bg-white py-3 shadow-sm border-gray-100" 
             : "bg-transparent py-5"
         )}
       >
@@ -132,24 +138,30 @@ const Header = () => {
                 <Link
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-1 text-[15px] font-[400] transition-colors duration-300",
+                    "flex items-center gap-1.5 text-[15px] font-[400] transition-all duration-300 relative",
                     shouldShowDarkNav ? "text-black" : "text-white",
-                    "hover:opacity-70"
+                    "hover:opacity-80 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-current after:transition-all after:duration-300 hover:after:w-full"
                   )}
                 >
                   {link.name}
-                  {link.dropdown && <ChevronDown size={14} strokeWidth={1.5} />}
+                  {link.dropdown && (
+                    <ChevronDown 
+                      size={14} 
+                      strokeWidth={1.5} 
+                      className="transition-transform duration-300 group-hover:rotate-180" 
+                    />
+                  )}
                 </Link>
                 
-                {/* Simple Dropdown (Mockup Implementation) */}
+                {/* Enhanced Dropdown with Hover Effects */}
                 {link.dropdown && (
-                  <div className="absolute top-full left-0 pt-4 hidden group-hover:block z-50">
-                    <div className="bg-[#e6e0d8] border border-gray-100 shadow-xl min-w-[200px] py-4 rounded-sm">
-                      {link.dropdown.map((item) => (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 hidden group-hover:block z-50 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    <div className="bg-white border border-gray-200 shadow-2xl min-w-[220px] py-3 rounded-md overflow-hidden">
+                      {link.dropdown.map((item, index) => (
                         <Link
                           key={item}
                           href={link.href}
-                          className="block px-6 py-2 text-[13px] text-black hover:bg-gray-50 transition-colors"
+                          className="block px-6 py-2.5 text-[13px] text-black hover:bg-black hover:text-white transition-all duration-200 relative"
                         >
                           {item}
                         </Link>
@@ -166,13 +178,21 @@ const Header = () => {
             {/* Wishlist Icon */}
             <Link 
               href="/wishlist"
-              className={cn("transition-colors relative", shouldShowDarkNav ? "text-black hover:text-gray-600" : "text-white hover:opacity-70")}
+              className={cn(
+                "transition-all duration-300 relative group/icon", 
+                shouldShowDarkNav ? "text-black hover:text-gray-600" : "text-white hover:opacity-70",
+                "hover:scale-110 active:scale-95"
+              )}
               aria-label="Wishlist"
             >
-              <Heart size={20} strokeWidth={1.5} />
+              <Heart 
+                size={20} 
+                strokeWidth={1.5} 
+                className="transition-all duration-300 group-hover/icon:fill-current"
+              />
               {wishlistItemCount > 0 && (
                 <span className={cn(
-                  "absolute -top-1 -right-2 text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center",
+                  "absolute -top-1 -right-2 text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center transition-all duration-300 group-hover/icon:scale-110",
                   shouldShowDarkNav ? "bg-black text-white" : "bg-white text-black"
                 )}>
                   {wishlistItemCount > 9 ? "9+" : wishlistItemCount}
@@ -183,22 +203,38 @@ const Header = () => {
             {/* Account Icon */}
             <Link 
               href="/account"
-              className={cn("transition-colors", shouldShowDarkNav ? "text-black hover:text-gray-600" : "text-white hover:opacity-70")}
+              className={cn(
+                "transition-all duration-300 group/icon", 
+                shouldShowDarkNav ? "text-black hover:text-gray-600" : "text-white hover:opacity-70",
+                "hover:scale-110 active:scale-95"
+              )}
               aria-label="Account"
             >
-              <User size={20} strokeWidth={1.5} />
+              <User 
+                size={20} 
+                strokeWidth={1.5}
+                className="transition-all duration-300"
+              />
             </Link>
             
             {/* Cart Icon */}
             <Link 
               href="/cart"
-              className={cn("transition-colors relative", shouldShowDarkNav ? "text-black hover:text-gray-600" : "text-white hover:opacity-70")}
+              className={cn(
+                "transition-all duration-300 relative group/icon", 
+                shouldShowDarkNav ? "text-black hover:text-gray-600" : "text-white hover:opacity-70",
+                "hover:scale-110 active:scale-95"
+              )}
               aria-label="Cart"
             >
-              <ShoppingBag size={20} strokeWidth={1.5} />
+              <ShoppingBag 
+                size={20} 
+                strokeWidth={1.5}
+                className="transition-all duration-300"
+              />
               {cartItemCount > 0 && (
               <span className={cn(
-                "absolute -top-1 -right-2 text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center",
+                "absolute -top-1 -right-2 text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center transition-all duration-300 group-hover/icon:scale-110 group-hover/icon:animate-pulse",
                   shouldShowDarkNav ? "bg-black text-white" : "bg-white text-black"
               )}>
                   {cartItemCount > 9 ? "9+" : cartItemCount}
@@ -228,7 +264,7 @@ const Header = () => {
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <div 
-              className="bg-[#e6e0d8] h-full w-[85%] max-w-sm shadow-xl overflow-y-auto"
+              className="bg-white h-full w-[85%] max-w-sm shadow-xl overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex flex-col">
